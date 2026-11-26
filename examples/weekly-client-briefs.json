@@ -1,0 +1,128 @@
+{
+  "name": "Glim AI weekly client visibility briefs",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-test",
+      "name": "Manual Test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "weekly-schedule",
+      "name": "Monday at 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "project",
+        "operation": "getMany"
+      },
+      "id": "glim-projects",
+      "name": "Get Glim Projects",
+      "type": "n8n-nodes-glim-ai.glimAi",
+      "typeVersion": 1,
+      "position": [
+        260,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "clientBrief",
+        "operation": "get",
+        "projectId": "={{ $json.id }}",
+        "timeframe": "30d"
+      },
+      "id": "glim-brief",
+      "name": "Get Client Brief",
+      "type": "n8n-nodes-glim-ai.glimAi",
+      "typeVersion": 1,
+      "position": [
+        520,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Setup\nInstall n8n-nodes-glim-ai and select your Glim AI credential on both Glim nodes. Run Manual Test to read saved project briefs. No analysis or delivery is started.\n\nThe workflow is inactive. Review results, choose your schedule and timezone, then activate it. Add a delivery node if needed.",
+        "height": 260,
+        "width": 540
+      },
+      "id": "setup-note",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        -240
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Test": {
+      "main": [
+        [
+          {
+            "node": "Get Glim Projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monday at 09:00": {
+      "main": [
+        [
+          {
+            "node": "Get Glim Projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Glim Projects": {
+      "main": [
+        [
+          {
+            "node": "Get Client Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Lisbon"
+  },
+  "pinData": {},
+  "tags": []
+}

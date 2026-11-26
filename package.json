@@ -1,0 +1,35 @@
+{
+  "name": "n8n-nodes-glim-ai",
+  "version": "0.1.0",
+  "description": "Read Glim AI visibility reports, trends, and client briefs in n8n workflows",
+  "license": "MIT",
+  "homepage": "https://tryglim.ai",
+  "keywords": ["n8n-community-node-package", "glim-ai", "ai-visibility", "geo", "marketing"],
+  "author": { "name": "Glim AI", "email": "miguel@tryglim.ai", "url": "https://tryglim.ai" },
+  "repository": { "type": "git", "url": "git+https://github.com/migkast/n8n-nodes-glim-ai.git" },
+  "bugs": { "url": "https://github.com/migkast/n8n-nodes-glim-ai/issues" },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "files": ["dist", "examples", "README.md", "LICENSE"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": ["dist/credentials/GlimAiApi.credentials.js"],
+    "nodes": ["dist/nodes/GlimAi/GlimAi.node.js"]
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "@n8n/node-cli": "0.59.2",
+    "eslint": "9.39.4",
+    "n8n-workflow": "2.50.2",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": { "n8n-workflow": "*" },
+  "publishConfig": { "access": "public" }
+}
