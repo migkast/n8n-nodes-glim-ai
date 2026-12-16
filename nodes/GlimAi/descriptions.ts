@@ -21,7 +21,7 @@ export const properties: INodeProperties[] = [
     type: 'options',
     noDataExpression: true,
     displayOptions: { show: { resource: ['account'] } },
-    options: [{ name: 'Get', value: 'get', description: 'Get account access and quota status for a project', action: 'Get account status' }],
+    options: [{ name: 'Get Account Status', value: 'get', description: 'Check project access, available features and usage limits', action: 'Get account status' }],
     default: 'get',
   },
   {
@@ -30,7 +30,7 @@ export const properties: INodeProperties[] = [
     type: 'options',
     noDataExpression: true,
     displayOptions: { show: { resource: ['clientBrief'] } },
-    options: [{ name: 'Get', value: 'get', description: 'Get a saved client brief with visibility evidence and next actions', action: 'Get client brief' }],
+    options: [{ name: 'Get Client Visibility Brief', value: 'get', description: 'Retrieve saved visibility metrics, competitors, citation sources and suggested next steps', action: 'Get client brief' }],
     default: 'get',
   },
   {
@@ -39,7 +39,7 @@ export const properties: INodeProperties[] = [
     type: 'options',
     noDataExpression: true,
     displayOptions: { show: { resource: ['project'] } },
-    options: [{ name: 'Get Many', value: 'getMany', description: 'Get projects accessible to the connected account', action: 'Get many projects' }],
+    options: [{ name: 'List Brand Projects', value: 'getMany', description: 'Find brand and client projects available to the connected account', action: 'Get many projects' }],
     default: 'getMany',
   },
   {
@@ -48,7 +48,7 @@ export const properties: INodeProperties[] = [
     type: 'options',
     noDataExpression: true,
     displayOptions: { show: { resource: ['visibilityTrend'] } },
-    options: [{ name: 'Get', value: 'get', description: 'Get visibility trends from completed project reports', action: 'Get visibility trend' }],
+    options: [{ name: 'Get Historical Metrics', value: 'get', description: 'Track visibility across completed reports over time', action: 'Get visibility trend' }],
     default: 'get',
   },
   {
@@ -58,8 +58,8 @@ export const properties: INodeProperties[] = [
     noDataExpression: true,
     displayOptions: { show: { resource: ['report'] } },
     options: [
-      { name: 'Get', value: 'get', description: 'Get a saved report by its ID', action: 'Get report' },
-      { name: 'Get Latest', value: 'getLatest', description: 'Get the latest saved brand visibility report for a project', action: 'Get latest report' },
+      { name: 'Get Visibility Report', value: 'get', description: 'Retrieve a saved AI visibility report using its report ID', action: 'Get report' },
+      { name: 'Get Latest Visibility Report', value: 'getLatest', description: 'Retrieve the latest saved visibility results for a brand or client project', action: 'Get latest report' },
     ],
     default: 'getLatest',
   },
@@ -70,7 +70,7 @@ export const properties: INodeProperties[] = [
     required: true,
     default: '',
     placeholder: 'e.g. 11111111-1111-4111-8111-111111111111',
-    description: 'Project identifier returned by the Project → Get Many operation',
+    description: 'Project identifier returned by the Project → List Brand Projects operation',
     displayOptions: { show: { resource: ['account', 'clientBrief', 'visibilityTrend'] } },
   },
   {
@@ -80,7 +80,7 @@ export const properties: INodeProperties[] = [
     required: true,
     default: '',
     placeholder: 'e.g. 11111111-1111-4111-8111-111111111111',
-    description: 'Project identifier returned by the Project → Get Many operation',
+    description: 'Project identifier returned by the Project → List Brand Projects operation',
     displayOptions: { show: { resource: ['report'], operation: ['getLatest'] } },
   },
   {

@@ -4,15 +4,13 @@ Read your saved [Glim AI](https://tryglim.ai) projects, AI visibility reports,
 trends, client briefs, and account access in n8n workflows. Connect those results
 to your own reporting, review, or notification steps.
 
-This is a community node package. Installation from npm requires a published
-version. n8n Cloud availability depends on n8n accepting and enabling the
-verified package.
+Find the [verified Glim AI integration](https://n8n.io/integrations/glim-ai/) on n8n. An instance owner must enable community nodes.
 
 ## Installation
 
 On self-hosted n8n, open **Settings → Community nodes → Install** and enter
 `n8n-nodes-glim-ai`. Follow the [n8n installation guide](https://docs.n8n.io/connect/community-nodes/installation/).
-After verification, search for **Glim AI** in the node panel where your n8n
+On n8n Cloud, search for **Glim AI** in the node panel where your n8n
 instance permits verified community nodes.
 
 ## Credentials
@@ -31,14 +29,14 @@ data; they do not start visibility analyses or content generation.
 
 | Resource | Operation | Result |
 | --- | --- | --- |
-| Project | Get Many | One output item for each accessible project |
-| Report | Get Latest | Latest saved brand visibility report for a project |
-| Report | Get | Saved report by its report ID |
-| Visibility Trend | Get | Trend over 7, 30, 90 days, or all time |
-| Client Brief | Get | Visibility evidence, competitor signals, and next actions |
-| Account | Get | Account access and quota context for a project |
+| Project | List Brand Projects | One output item for each accessible project |
+| Report | Get Latest Visibility Report | Latest saved brand visibility report for a project |
+| Report | Get Visibility Report | Saved report by its report ID |
+| Visibility Trend | Get Historical Metrics | Trend over 7, 30, 90 days, or all time |
+| Client Brief | Get Client Visibility Brief | Visibility evidence, competitor signals, and next actions |
+| Account | Get Account Status | Account access and quota context for a project |
 
-Use **Project → Get Many** to obtain a Project ID. In a connected downstream Glim
+Use **Project → List Brand Projects** to obtain a Project ID. In a connected downstream Glim
 node, use `{{ $json.id }}` as Project ID. Report IDs come from saved Glim reports.
 An empty project list emits no items. Other successful responses emit one item
 containing the API's `data` object. API envelope `meta` fields are not emitted.
@@ -49,6 +47,17 @@ It does not return every paginated row or all verbatim provider answers. Use the
 [Public API](https://tryglim.ai/docs/api) for those deeper retrievals.
 Trends and briefs use saved completed reports; missing evidence is not a new
 measurement. Reading a project does not change its prompts, market, or settings.
+
+## First report
+
+Run List Brand Projects, select one returned project ID and use it in Get Latest Visibility Report.
+Complete a visibility analysis in Glim AI first if no saved report exists. Preview the result
+before connecting a Slack channel or email destination. Compare only reports with comparable
+answer coverage. A scheduled read does not run a new analysis.
+
+[Browse setup instructions and workflows](https://tryglim.ai/integrations/n8n/).
+Advanced workflows use HTTP Request with a Glim AI credential for additional saved data.
+Store other services’ credentials separately.
 
 ## Example workflow
 

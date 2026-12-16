@@ -61,7 +61,7 @@ export class GlimAi implements INodeType {
 
           const projectId = (this.getNodeParameter('projectId', i) as string).trim()
           if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectId)) {
-            throw new NodeOperationError(this.getNode(), 'Enter a valid Project ID from Get Many projects', { itemIndex: i })
+            throw new NodeOperationError(this.getNode(), 'Enter a valid Project ID from List Brand Projects', { itemIndex: i })
           }
 
           if (resource === 'report') {

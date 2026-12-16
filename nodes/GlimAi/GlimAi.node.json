@@ -4,7 +4,7 @@
   "codexVersion": "1.0",
   "categories": ["Analytics", "Marketing & Content"],
   "resources": {
-    "primaryDocumentation": [{ "url": "https://github.com/migkast/n8n-nodes-glim-ai#readme" }],
+    "primaryDocumentation": [{ "url": "https://tryglim.ai/integrations/n8n/" }],
     "credentialDocumentation": [{ "url": "https://tryglim.ai/docs/api" }]
   },
   "alias": ["Glim", "AI visibility", "GEO", "AI search", "SEOforGPT"]
